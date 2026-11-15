@@ -52,6 +52,8 @@ Pictures don't pass through Claude. You upload each image file to GitLab yoursel
 
 **What the export writes.** A pasted picture comes out of the Markdown export as a placeholder line, `&#91;image: <caption>\]`, and the image is dropped. Reading the tab gives each picture's id and caption, which is how /doc-sync matches pictures to `doc.yml` entries.
 
+**Drawings stay as placeholders.** A drawing exports as `[embedded content: <caption>]` and that line is committed exactly as exported; the drawing's code goes only to `diagrams/<widget-id>.jsx`. Never link the `.jsx` as an image: pandoc can't load it and the PDF build fails. As a backstop, `build.py` turns any image link to a file that isn't png, jpg, gif, svg or webp into a "Diagram: \<caption>. See the live doc." note.
+
 ## Commit message
 
 The subject is the newest Changelog row's "What I did", cut to about 70 characters. The body lists what moved.

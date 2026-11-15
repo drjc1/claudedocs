@@ -163,6 +163,11 @@ PICTURE = re.compile(r"^&#91;image(?:: (.*?))?\\\][ \t]*$", re.M)
 IMAGE = re.compile(r"(?<!`)!\[([^\]]*)\]\((images/[\w.-]+)\)")
 # The byline under each tab title (a date and a mention). The title page carries the title instead.
 BYLINE = re.compile(r"\A(# .*\n)\n[A-Z][a-z]{2} \d{1,2}, \d{4} · @.*\n")
+# Any Markdown image with a relative path. One that isn't an image file (for example a
+# drawing's code, diagrams/<id>.jsx, linked by mistake) becomes a note, so pandoc never
+# tries to load it.
+LINKED = re.compile(r"(?<!`)!\[([^\]]*)\]\(([\w./-]+)\)")
+IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
 
 
 def pandoc(*args):
@@ -179,8 +184,16 @@ def missing_image(folder):
     return swap
 
 
+def not_image(m):
+    if pathlib.PurePosixPath(m.group(2)).suffix.lower() in IMAGE_EXT:
+        return m.group(0)
+    print(f"warning: {m.group(2)} is not an image; shown as a note", flush=True)
+    return f"> *Diagram: {m.group(1) or 'no caption'}. See the live doc.*"
+
+
 def tab_text(path):
     text = path.read_text(encoding="utf-8")
+    text = LINKED.sub(not_image, text)
     text = IMAGE.sub(missing_image(path.parent), text)
     text = BYLINE.sub(r"\1", text)
     text = PLACEHOLDER.sub(lambda m: f"> *Diagram: {m.group(1)}. See the live doc.*", text)

@@ -164,6 +164,8 @@ Then add one line: "Save the original (or right-click the picture in the doc and
 
 If the export ever writes pictures differently from the placeholder above, say so in the report so the guide and this skill can be updated.
 
+**Drawings are not pictures.** A drawing exports as `&#91;embedded content: <caption>\]`. Leave that line exactly as exported: never turn it into `![…](diagrams/<id>.jsx)` or any other image link. The drawing's code goes only to diagrams/<widget-id>.jsx, and build.py turns the placeholder into a note. Linking the .jsx as an image breaks the PDF build.
+
 ## First sync
 
 1. Confirm the slug and target (with several docs, in the one up-front message).
@@ -182,6 +184,7 @@ If the export ever writes pictures differently from the placeholder above, say s
 - Push to my-docs/public a tab the owner didn't pick, a tab that failed the gate, or a picture they haven't cleared.
 - Edit files under docs/ by any other route, or force anything onto main.
 - Put image bytes (base64) in a commit. Images always come from the owner's upload.
+- Link a drawing's code (diagrams/*.jsx) as an image, or change the export's `&#91;embedded content: …\]` line.
 ````
 
 ## doc-redact

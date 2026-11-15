@@ -2,7 +2,7 @@
 title: "Living Docs → GitLab: Build Guide"
 slug: living-docs-guide
 lang: en-AU
-last_sync: "2026-11-11T22:02Z"
+last_sync: "2026-11-15T17:24Z"
 tabs:
   - file: 00-living-docs-gitlab.md
     name: "Living Docs → GitLab"
@@ -22,11 +22,11 @@ tabs:
     publish: true
   - file: 04-part-3-mirror-loop.md
     name: "Part 3 · Mirror loop"
-    rev: 6
+    rev: 9
     publish: true
   - file: 05-part-4-pipeline-and-exports.md
     name: "Part 4 · Pipeline and exports"
-    rev: 4
+    rev: 11
     publish: true
   - file: 06-part-5-run-recover-extend.md
     name: "Part 5 · Run, recover, extend"
@@ -38,7 +38,7 @@ tabs:
     publish: true
   - file: 08-skills.md
     name: "Skills"
-    rev: 4
+    rev: 11
     publish: true
   - file: 09-documentation.md
     name: "Documentation"
