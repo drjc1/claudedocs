@@ -1,0 +1,137 @@
+# docs/centauri-carbon-2-lan-workflow/doc.yml  (kept current by Claude)
+title: "Full workflow"
+slug: centauri-carbon-2-lan-workflow
+lang: en-AU
+last_sync: "2026-12-06T23:45Z"
+tabs:
+  - file: 00-full-workflow.md
+    name: "Full workflow"
+    rev: 3
+    publish: true
+  - file: 01-claude-context.md
+    name: "Claude context (CLAUDE.md)"
+    rev: 2
+    publish: true
+  - file: 02-part-1-printer-firmware-and-network.md
+    name: "Part 1 · Printer, firmware and network"
+    rev: 2
+    publish: true
+  - file: 03-part-2-model-library-and-git.md
+    name: "Part 2 · Model library and Git"
+    rev: 3
+    publish: true
+  - file: 04-part-3-slicing-and-print-control.md
+    name: "Part 3 · Slicing and print control"
+    rev: 2
+    publish: true
+  - file: 05-part-4-filament-tracking.md
+    name: "Part 4 · Filament tracking"
+    rev: 2
+    publish: true
+  - file: 06-part-5-home-assistant.md
+    name: "Part 5 · Home Assistant"
+    rev: 2
+    publish: true
+  - file: 07-part-6-claude-and-mcp.md
+    name: "Part 6 · Claude and MCP"
+    rev: 2
+    publish: true
+  - file: 08-app-guides.md
+    name: "App guides"
+    rev: 2
+    publish: true
+  - file: 09-orcaslicer.md
+    name: "OrcaSlicer"
+    rev: 2
+    publish: true
+  - file: 10-elegooslicer.md
+    name: "ElegooSlicer"
+    rev: 2
+    publish: true
+  - file: 11-openscad.md
+    name: "OpenSCAD"
+    rev: 2
+    publish: true
+  - file: 12-freecad.md
+    name: "FreeCAD"
+    rev: 2
+    publish: true
+  - file: 13-solidcraft.md
+    name: "SolidCraft"
+    rev: 2
+    publish: true
+  - file: 14-tinkercad.md
+    name: "Tinkercad"
+    rev: 2
+    publish: true
+  - file: 15-spoolman.md
+    name: "Spoolman"
+    rev: 2
+    publish: true
+  - file: 16-spooler-v2.md
+    name: "Spooler v2"
+    rev: 2
+    publish: true
+  - file: 17-manyfold.md
+    name: "Manyfold"
+    rev: 2
+    publish: true
+  - file: 18-forgejo.md
+    name: "Forgejo"
+    rev: 2
+    publish: true
+  - file: 19-home-assistant-printer.md
+    name: "Home Assistant (printer)"
+    rev: 2
+    publish: true
+  - file: 20-learning-track.md
+    name: "Learning track"
+    rev: 2
+    publish: true
+  - file: 21-l1-foundations.md
+    name: "L1 · Foundations"
+    rev: 2
+    publish: true
+  - file: 22-l2-materials.md
+    name: "L2 · Materials"
+    rev: 2
+    publish: true
+  - file: 23-l3-slicer-skills.md
+    name: "L3 · Slicer skills"
+    rev: 2
+    publish: true
+  - file: 24-l4-cad-and-design.md
+    name: "L4 · CAD and design"
+    rev: 2
+    publish: true
+  - file: 25-l5-troubleshooting.md
+    name: "L5 · Troubleshooting"
+    rev: 2
+    publish: true
+  - file: 26-l6-expert-track.md
+    name: "L6 · Expert track"
+    rev: 2
+    publish: true
+  - file: 27-l7-learning-resources.md
+    name: "L7 · Learning resources"
+    rev: 2
+    publish: true
+  - file: 28-l8-youtube-shortlist.md
+    name: "L8 · YouTube shortlist"
+    rev: 2
+    publish: true
+  - file: 29-documentation.md
+    name: "Documentation"
+    rev: 2
+    publish: true
+  - file: 30-task-checklist.md
+    name: "Task checklist"
+    rev: 2
+    publish: true
+  - file: 31-changelog.md
+    name: "Changelog"
+    rev: 2
+    publish: true
+diagrams:
+  - diagrams/780cd568-d7ab.jsx
+images: []
