@@ -21,7 +21,7 @@ The commands below assume a Windows workstation with PowerShell. On macOS or Lin
 | FreeCAD | [neka-nat/freecad-mcp](https://pypi.org/project/freecad-mcp/): FreeCAD addon plus a localhost RPC server | Workstation | Step 4 |
 | OrcaSlicer | [orca-mcp](https://pypi.org/project/orca-mcp/): wraps the OrcaSlicer CLI to slice, sweep and analyse G-code | Workstation | Step 5 |
 | Spoolman | [Disane87/spoolman-mcp](https://glama.ai/mcp/servers/Disane87/spoolman-mcp): the full Spoolman REST API | Workstation, talking to docker-host | Step 6, after phase 1 |
-| Forgejo | [goern/forgejo-mcp](https://github.com/goern/forgejo-mcp): issues, pull requests, files, Actions | Workstation, talking to docker-host | Step 7, after phase 2 |
+| GitLab | Official GitLab MCP server: issues, merge requests, files, pipelines | GitLab.com, hosted; later a self-hosted instance | Step 7, after phase 2 |
 | Home Assistant | Built-in [Model Context Protocol Server](https://www.home-assistant.io/integrations/mcp%5Fserver/) | Home Assistant | Step 9, after phase 3 |
 | Tinkercad, ElegooSlicer | None | n/a | Claude works on their exported files |
 
@@ -57,7 +57,7 @@ setx ORCASLICER_PATH "C:\Program Files\OrcaSlicer\orca-slicer.exe"
 setx SPOOLMAN_MCP_DIR "C:\tools\spoolman-mcp"
 ```
 
-`FORGEJO_ACCESS_TOKEN` comes in step 7. Open a new terminal before starting Claude Code so it sees the variables.
+The GitLab server in step 7 signs in with OAuth, so it needs no variable. Open a new terminal before starting Claude Code so it sees the variables.
 
 ## Step 3 · OpenSCAD
 
@@ -88,14 +88,15 @@ npm run build
 
 The server reads `SPOOLMAN_URL` and runs from `dist/index.js` ([spoolman-mcp](https://www.pkgstats.com/pkg:@disane-dev/spoolman-mcp)). If `npm run build` isn't defined, follow the README's current build step.
 
-## Step 7 · Forgejo (after phase 2)
+## Step 7 · GitLab (after phase 2)
 
-Forgejo tokens cover every repo their user can reach, so give Claude its own user:
+GitLab's MCP server acts as whoever signs in, so give Claude its own user:
 
-1. In Forgejo, create a user `claude` and add it as a collaborator on `models` with write access only.
-2. Signed in as `claude`: Settings → Applications → generate an access token with repository read and write.
-3. Save it in your password manager, then `setx FORGEJO_ACCESS_TOKEN "<token>"`. It now lives in your Windows user environment; anyone using your Windows account can read it.
-4. Download the forgejo-mcp release for Windows and set `setx FORGEJO_MCP_BIN "C:\tools\forgejo-mcp\forgejo-mcp.exe"`. It reads `FORGEJO_URL` and `FORGEJO_ACCESS_TOKEN` ([forgejo-mcp](https://mcpservers.org/servers/goern/forgejo-mcp)).
+1. On GitLab, create a user `claude-bot` and add it to the models project (`<you>/print`) as a Developer, on that project only.
+2. Keep its password and recovery codes in your password manager.
+3. Add the server to Claude Code at user scope: `claude mcp add --scope user --transport http gitlab https://gitlab.com/api/v4/mcp`.
+4. Start Claude Code, run `/mcp`, pick gitlab and sign in as `claude-bot` (a private browser window keeps your own session out). It uses OAuth, so no token lands in a file or variable.
+5. Once you self-host GitLab, add a second entry for `https://gitlab.lan/api/v4/mcp` and sign in again.
 
 ## Step 8 · Write the repo's .mcp.json
 
@@ -116,17 +117,12 @@ Create `.mcp.json` at the root of the models repo by hand. Don't use `claude mcp
       "command": "node",
       "args": ["${SPOOLMAN_MCP_DIR}/dist/index.js"],
       "env": { "SPOOLMAN_URL": "http://docker-host.lan:7912" }
-    },
-    "forgejo": {
-      "command": "${FORGEJO_MCP_BIN}",
-      "args": ["--transport", "stdio"],
-      "env": { "FORGEJO_URL": "http://docker-host.lan:3000", "FORGEJO_ACCESS_TOKEN": "${FORGEJO_ACCESS_TOKEN}" }
     }
   }
 }
 ```
 
-Leave out the Spoolman and Forgejo entries until those services exist. Commit the file: it holds no secrets. The first time you start Claude Code in the repo, it asks you to approve each project server.
+Leave out the Spoolman entry until Spoolman exists. GitLab sits at user scope (step 7), not in this file. Commit the file: it holds no secrets. The first time you start Claude Code in the repo, it asks you to approve each project server.
 
 ## Step 9 · Home Assistant (after phase 3)
 
@@ -149,14 +145,14 @@ Don't add it as a custom connector in the Claude desktop app: those connect from
    - "Render `rack/1u-blank-panel` in OpenSCAD and export STL and 3MF to its export folder."
    - "Slice that 3MF with orca-mcp in PETG and tell me the grams and time."
    - "Which spools have less than 200 g left?"
-   - "Open a Forgejo issue to add vent slots to the panel."
+   - "Open an issue on \<you>/print to add vent slots to the panel."
    - "Is the printer idle, and what's the bed temperature?"
 
 ## Guardrails
 
 - **SolidCraft:** `--allow-path` limits file access to the models repo.
 - **FreeCAD:** RPC server on localhost only.
-- **Forgejo:** a separate `claude` user with access to `models` only.
+- **GitLab:** a separate `claude-bot` user, Developer on the models project only.
 - **Home Assistant:** only workshop entities exposed; read-only when you don't need control.
 - **orca-mcp:** slicing only, no printer control.
 - **Secrets:** tokens in your password manager and Windows user variables, never in `.mcp.json` or a doc.
@@ -165,7 +161,7 @@ Don't add it as a custom connector in the Claude desktop app: those connect from
 ## How Claude helps at each step
 
 1. **Design:** writes or edits OpenSCAD, drives SolidCraft or FreeCAD, and exports STEP and 3MF into `export/`.
-2. **Library:** commits the model folder and `model.yaml`, and opens Forgejo issues for follow-ups.
+2. **Library:** commits the model folder and `model.yaml`, and opens GitLab issues for follow-ups.
 3. **Slice:** compares settings with orca-mcp and estimates grams and time.
 4. **Filament:** checks Spoolman has enough on each spool before a long print.
 5. **Print and after:** reads progress and power from Home Assistant, then writes the Documentation entry.
@@ -184,6 +180,6 @@ Don't add it as a custom connector in the Claude desktop app: those connect from
 - [ ] uv and Node.js installed; environment variables set
 - [ ] OpenSCAD, FreeCAD and orca-mcp servers connected
 - [ ] `.mcp.json` committed with placeholders only
-- [ ] Spoolman and Forgejo servers answer a read-only test
+- [ ] Spoolman and GitLab servers answer a read-only test
 - [ ] Home Assistant connected from Claude Code with only workshop entities exposed
 - [ ] Claude designs, exports and slices one test part end to end
