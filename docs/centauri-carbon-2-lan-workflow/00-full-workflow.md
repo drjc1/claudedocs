@@ -1,6 +1,6 @@
 # Full workflow
 
-The goal is to run an Elegoo Centauri Carbon 2 Combo on a fully open-source, LAN-only stack: Git-backed model library, OrcaSlicer, one local print bridge, Spoolman and Home Assistant. No camera frame, G-code file or telemetry leaves the house.
+The goal is to run an Elegoo Centauri Carbon 2 Combo on a fully open-source, LAN-only stack: Git-backed model library, OrcaSlicer, one local print bridge, Spoolman and Home Assistant. No camera frame, G-code file or telemetry leaves the house. The one exception is the model library, which lives on GitLab.com until a self-hosted GitLab takes over and GitLab.com becomes its backup.
 
 This guide grew out of an earlier planning chat. Checked against current sources when it was written, one of that chat's claims was wrong and one limit was missing:
 
@@ -24,7 +24,8 @@ Models live in Git and show in Manyfold. OrcaSlicer opens them and sends G-code 
 | Print bridge | Spooler v2 (Docker) as the one always-on MQTT client | The printer may accept only two MQTT clients. Spooler v2 takes one and Home Assistant the other. |
 | Filament inventory | Spoolman in its own Compose stack on port 7912, with Spooler v2 pointed at it | One database for every spool, which outlives Spooler v2 if COSMOS replaces it. Check that Spooler accepts an external Spoolman URL. Home Assistant reads it through the Spoolman integration. |
 | Per-slot CANVAS tracking | Spooler v2, with each CANVAS slot linked to a spool | Spooler v2 tracks usage per tray and deducts it from the linked spool. The G-code capture proxy is only a fallback. |
-| Model library | Forgejo repo plus Manyfold reading the same folder | Git keeps history and diffs. Manyfold gives a 3D browser without moving files into its own store. |
+| Model library | A private GitLab.com repo now, a self-hosted GitLab later with GitLab.com as its push mirror; Manyfold reads a working copy | Git keeps history and diffs. GitLab.com needs nothing deployed today, and the later move keeps an off-site copy for free. Manyfold gives a 3D browser without moving files into its own store (Part 2). |
+| Downloaded models | A self-hosted 3MF converter on docker-host turns them into ElegooSlicer CC2 projects; kept outside Git in Manyfold's Downloads library | Third-party files stay out of the 10 GiB repo, and a MakerWorld or Printables file becomes a CANVAS-mapped project in one step. A model you start editing gets adopted into Git (Part 2, step 5b). |
 | Slicer | OrcaSlicer and ElegooSlicer side by side, either per job | OrcaSlicer for features and Claude's slicing server; ElegooSlicer for Elegoo's CC2 and CANVAS profiles. Separate project files and shared filament names keep them interchangeable (Part 3). |
 | Docker host | An existing Docker host now (`docker-host` in this guide), a Proxmox cluster later | Use the box that is running today. Compose files make the later move a copy and restart. |
 | Stack config | Every Compose file and an .env.example in one Git repo; secrets only in .env and your password manager; image tags pinned; Diun for update alerts | A rebuild or the Proxmox move becomes a clone and up. Pinned tags stop a surprise upgrade mid-print. The linuxserver docs recommend Diun over auto-updaters. |
@@ -39,11 +40,11 @@ Efforts are estimates. Each phase has its own walkthrough tab. Phase 2 needs no 
 
 1. **Phase 0 · Printer on the LAN** (Part 1, about 1 hour). Unbox, update firmware, turn on LAN Only Mode, reserve an IP, set firewall rules. Done when: OrcaSlicer sends a test print over the LAN with the printer blocked from the internet.
 2. **Phase 1 · Bridge and Spoolman** (Part 3 and Part 4, about 2 hours). Deploy Spoolman in its own stack on docker-host, then Spooler v2 pointed at it. Load the spools you own. Done when: a finished single-colour print takes the right grams off its spool in Spoolman.
-3. **Phase 2 · Model library** (Part 2, about 2 to 3 hours). Deploy Forgejo and Manyfold. Create the models repo and point Manyfold at the same folder. Done when: a `git push` of a new model shows up in Manyfold after a scan.
+3. **Phase 2 · Model library** (Part 2, about 2 hours). Create a private models repo on GitLab.com, deploy Manyfold, and point Manyfold at docker-host's working copy. Done when: a `git push` of a new model shows up in Manyfold after a scan. The move to a self-hosted GitLab comes later (Part 2, step 8).
 4. **Phase 3 · Home Assistant** (Part 5, about 2 hours once Home Assistant is built). Install both HACS integrations, build the workshop dashboard, add the idle power-off automation. Done when: printer and spool entities show on the dashboard and the smart plug turns off after a cooled-down print.
 5. **Phase 4 · Per-slot CANVAS tracking** (Part 4, about 1 hour). Link each CANVAS slot to its spool in Spooler v2 and check a four-colour print against the slicer's estimate. On COSMOS, the lanes are Klipper tools T0 to T3 instead. Done when: a four-colour print takes the right grams off each of the four spools.
 6. **Phase 5 · Extensions** (Part 5, open-ended). Air quality and exhaust, smoke and thermal cut-off, local failure detection, NFC spool tags, cost ledger. Done when: each extension you pick has its own Documentation entry.
-7. **Phase 6 · Claude-ready** (Part 6, about 2 hours, then a step per phase). Install the CAD and slicer MCP servers now; add Spoolman, Forgejo and Home Assistant servers as each service goes live. Done when: Claude designs, exports and slices one test part end to end.
+7. **Phase 6 · Claude-ready** (Part 6, about 2 hours, then a step per phase). Install the CAD and slicer MCP servers now; add Spoolman, GitLab and Home Assistant servers as each service goes live. Done when: Claude designs, exports and slices one test part end to end.
 
 ## Limits and gotchas
 

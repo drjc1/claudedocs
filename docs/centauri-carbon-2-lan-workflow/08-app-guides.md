@@ -15,7 +15,8 @@ One guide per app: how to install it, the baseline settings that fit this workfl
 | Spoolman | docker-host | Spool inventory and grams left |
 | Spooler v2 | docker-host, phone | Printer dashboard, camera, filament tracking |
 | Manyfold | docker-host | Browsing the model library |
-| Forgejo | docker-host | Git hosting, issues, history |
+| 3MF converter | docker-host | Turning downloaded models into CC2-ready 3MF files |
+| GitLab (models repo) | GitLab.com; later self-hosted | Git hosting, issues, history |
 | Home Assistant (printer) | Home Assistant | Workshop dashboard, power, alerts |
 
 ## How each guide is laid out
@@ -32,7 +33,7 @@ One guide per app: how to install it, the baseline settings that fit this workfl
 1. **Week 1:** OrcaSlicer, ElegooSlicer, Spoolman and Spooler v2. Print, calibrate, track filament.
 2. **Week 2:** OpenSCAD or SolidCraft. Design your first rack part from the library template.
 3. **Week 3:** FreeCAD, for sketch-based parts and STEP hand-offs.
-4. **Alongside:** Forgejo and Manyfold as soon as phase 2 is built. Home Assistant once phase 3 lands.
+4. **Alongside:** GitLab (models repo) and Manyfold as soon as phase 2 is built. Home Assistant once phase 3 lands.
 
 Tinkercad is optional; it's fastest for learning to think in shapes.
 
