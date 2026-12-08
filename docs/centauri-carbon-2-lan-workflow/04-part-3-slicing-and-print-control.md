@@ -122,4 +122,4 @@ None at first. If needed later, reach Spooler through a VPN into the LAN. Never 
 - [ ] Printer connected in Spooler, camera live, phone app installed
 - [ ] Matching filament presets in both slicers and Spoolman
 - [ ] Preset bundles from both slicers committed to the models repo
-- [ ] `/opt/stacks/spooler` committed to `homelab-stacks`
+- [ ] `/opt/stacks/spooler` committed to the private stacks repo

@@ -50,7 +50,7 @@ Designing your own parts is the step from user to maker. Learn two tools well: O
 3. **Learn the core language.** Primitives (`cube`, `cylinder`, `sphere`), transforms (`translate`, `rotate`, `mirror`), booleans (`union`, `difference`, `intersection`), `hull`, `linear_extrude`, modules, `for` loops and `$fn`.
 4. **Expose parameters.** Comments on variables drive the Customizer panel, the same panel MakerWorld and Printables customisers use.
 5. **Add BOSL2.** Unpack it as `BOSL2` into your OpenSCAD libraries folder (`Documents\OpenSCAD\libraries` on Windows). Start with `cuboid()` rounding, attachments, screws and joiners.
-6. **Automate.** Render variants from the command line, for example `openscad -o blank-2u.3mf -D units=2 rack_blank.scad`. A Forgejo Actions runner could build every variant on commit later.
+6. **Automate.** Render variants from the command line, for example `openscad -o blank-2u.3mf -D units=2 rack_blank.scad`. A GitLab CI pipeline could build every variant on commit later.
 
 ### Starter project: EIA-310 rack blank
 

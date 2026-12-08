@@ -124,7 +124,7 @@ spoolman-homeassistant stays as it is. COSMOS itself has no remote printing or A
 | NFC spool tags | ESPHome PN532 reader, NTAG215 stickers | Tap a spool to set the active spool. Overlaps CANVAS's own RFID reader. |
 | Dry box control | Zigbee temperature and humidity sensor, plug | Ties into a DIY filament dry box. |
 | Cost ledger | None | On print complete, log date, model, grams × spool price and kWh × tariff to a CSV or database. |
-| Parametric CAD builds | Forgejo Actions runner | On push, render OpenSCAD and commit STL or 3MF to `export/`. |
+| Parametric CAD builds | GitLab CI runner | On push, render OpenSCAD and commit STL or 3MF to `export/`. |
 
 ## Troubleshooting
 

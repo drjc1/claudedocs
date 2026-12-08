@@ -10,7 +10,7 @@ Expert means you predict how a part will print before you slice it, design aroun
 | Slicer | Uses tuned presets and supports | Modifiers, per-object settings, multicolour | Adaptive PA, VFA, plugins, CLI slicing |
 | Materials | PLA, PETG | ASA, TPU, drying discipline | Nylon-CF, PC, annealing |
 | Design | Remixes, simple OpenSCAD | Parametric parts that fit first time | Snap fits, threads, print-in-place, assemblies |
-| Workflow | Files saved in the models repo | Forgejo, Manyfold, Spoolman and Spooler v2 used daily | Every part reproducible from a tag |
+| Workflow | Files saved in the models repo | GitLab, Manyfold, Spoolman and Spooler v2 used daily | Every part reproducible from a tag |
 | Diagnosis | Uses the symptom table | Finds root cause in one or two tests | Predicts failure from the model |
 
 ## Strength engineering

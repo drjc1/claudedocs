@@ -57,7 +57,7 @@ Work runs in this order. An imperfect print goes back to the design or the profi
 1. **Need.** Write it as one line in your task inbox.
 2. **Search** Printables and MakerWorld first. Five minutes of searching saves a weekend of CAD.
 3. **Design or remix** in whichever CAD tool suits the part. Commit the source to the models repo.
-4. **Store downloads** in the models repo too, with the source URL and licence in `model.yaml`. Manyfold indexes them.
+4. **Store downloads** outside Git: run them through a 3MF converter and send them to Manyfold's Downloads library, with the source URL and licence in the model's notes. Adopt one into the models repo, with its source and licence in `model.yaml`, only when you start editing it (Part 2, step 5b).
 5. **Slice** with a tuned profile. Save the project 3MF in the model's `print/` folder.
 6. **Print.** Spooler v2 deducts the filament in Spoolman.
 7. **Inspect** with calipers and a fit test.
